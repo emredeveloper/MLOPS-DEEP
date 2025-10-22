@@ -3,11 +3,8 @@ from fastapi import FastAPI, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import joblib
-import pandas as pd
-import io  # Added for StringIO
 from deepseek_mlops.config import MODEL_FILE
 from pydantic import BaseModel
-import numpy as np
 from prometheus_client import make_asgi_app, Counter, Histogram
 import time
 

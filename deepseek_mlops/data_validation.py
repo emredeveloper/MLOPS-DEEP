@@ -1,5 +1,6 @@
-import pandas as pd
 from typing import Optional
+
+from deepseek_mlops.pandas_compat import pd
 from deepseek_mlops.utils import log
 
 def validate_data(data: pd.DataFrame, threshold: Optional[float] = None) -> bool:
@@ -19,8 +20,12 @@ def validate_data(data: pd.DataFrame, threshold: Optional[float] = None) -> bool
         log("[ERROR] Data contains missing values")
         return False
 
-    if not all(data.dtypes == 'float64'):
-        log("[ERROR] Data contains non-numeric values")
+    non_numeric_columns = [
+        column for column in data.columns
+        if not pd.api.types.is_numeric_dtype(data[column])
+    ]
+    if non_numeric_columns:
+        log(f"[ERROR] Data contains non-numeric values in columns: {', '.join(non_numeric_columns)}")
         return False
 
     log("[INFO] Data validation passed")
