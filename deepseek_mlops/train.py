@@ -6,10 +6,10 @@ from deepseek_mlops.utils import log, measure_time
 def train_model(X_train, y_train):
     """Trains a RandomForestClassifier model."""
     try:
-        # Create a basic RandomForestClassifier without any special parameters
+        # Configure the classifier using the shared configuration values
         model = RandomForestClassifier(
-            n_estimators=10,  # Simplified parameters
-            random_state=42
+            n_estimators=N_ESTIMATORS,
+            random_state=RANDOM_STATE
         )
         model.fit(X_train, y_train)
         log("[INFO] RandomForestClassifier trained successfully.")
@@ -17,3 +17,4 @@ def train_model(X_train, y_train):
     except Exception as e:
         log(f"[ERROR] Model training failed: {str(e)}")
         raise
+
